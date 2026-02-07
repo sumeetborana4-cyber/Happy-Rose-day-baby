@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Rose Day Dhvani 🌹</title>
+
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+
+
+body{
+
+min-height:100vh;
+
+background:radial-gradient(circle at top,#3b0a15,#050103 70%);
+
+color:#fff;
+
+overflow-x:hidden;
+
+}
+
+
+/* Lock Screen */
+
+.lock{
+
+position:fixed;inset:0;
+
+background:#050103;
+
+display:flex;align-items:center;justify-content:center;
+
+z-index:9999;text-align:center;
+
+}
+
+.lock input{
+
+padding:15px 30px;
+
+border-radius:30px;border:none;
+
+font-size:1.1rem;text-align:center;
+
+}
+
+.hint{
+
+color:#ff9aa2;
+
+margin-top:15px;
+
+animation:pulseHint 1.5s infinite;
+
+display:none;
+
+}
+
+@keyframes pulseHint{50%{opacity:.4}}
+
+
+/* Stars Canvas */
+
+#stars{
+
+position:fixed;
+
+inset:0;
+
+z-index:-2;
+
+}
+
+
+/* Heartbeat screen pulse */
+
+.heartbeat-pulse{
+
+animation:screenBeat 1s infinite;
+
+}
+
+@keyframes screenBeat{
+
+0%{box-shadow:inset 0 0 0 rgba(255,77,109,0)}
+
+50%{box-shadow:inset 0 0 220px rgba(255,77,109,.25)}
+
+100%{box-shadow:inset 0 0 0 rgba(255,77,109,0)}
+
+}
+
+
+/* Header */
+
+header{
+
+height:100vh;
+
+display:flex;
+
+flex-direction:column;
+
+align-items:center;
+
+justify-content:center;
+
+text-align:center;
+
+padding:20px;
+
+}
+
+header h1{
+
+font-size:3rem;
+
+color:#ff4d6d;
+
+text-shadow:0 0 30px rgba(255,77,109,.9);
+
+}
+
+.silhouette{
+
+font-size:90px;
+
+animation:float 3s ease-in-out infinite;
+
+}
+
+@keyframes float{
+
+50%{transform:translateY(-15px)}
+
+}
+
+
+/* Moon */
+
+#moon{
+
+width:120px;height:120px;
+
+border-radius:50%;
+
+background:#fff;
+
+box-shadow:0 0 30px rgba(255,255,255,.8);
+
+position:absolute;top:50px;right:40px;
+
+overflow:hidden;
+
+}
+
+#moon::before{
+
+content:'';
+
+position:absolute;inset:0;
+
+background:#050103;
+
+animation:phase 12s infinite linear;
+
+}
+
+@keyframes phase{
+
+from{transform:translateX(100%)}
+
+to{transform:translateX(-100%)}
+
+}
+
+
+/* Typing */
+
+#typing{
+
+max-width:700px;
+
+font-size:1.2rem;
+
+color:#ffd6de;
+
+margin-top:20px;
+
+}
+
+
+/* Sections */
+
+section{
+
+padding:80px 20px;
+
+max-width:900px;
+
+margin:auto;
+
+text-align:center;
+
+}
+
+h2{color:#ff758f;font-size:2.3rem;margin-bottom:20px}
+
+
+.love-card{
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(10px);
+
+border-radius:20px;
+
+padding:30px;
+
+box-shadow:0 0 40px rgba(255,77,109,.25);
+
+}
+
+
+/* Slideshow */
+
+.slide{
+
+width:220px;
+
+border-radius:20px;
+
+display:none;
+
+margin:auto;
+
+}
+
+
+/* Buttons */
+
+.button{
+
+padding:14px 34px;
+
+border-radius:30px;
+
+border:none;
+
+font-size:1.1rem;
+
+color:#fff;
+
+background:linear-gradient(45deg,#ff4d6d,#ff8fa3);
+
+cursor:pointer;
+
+}
+
+
+/* Ring */
+
+#ring{
+
+font-size:100px;
+
+animation:drop 1.2s ease-out forwards;
+
+}
+
+@keyframes drop{
+
+0%{transform:translateY(-200px) scale(.5);opacity:0}
+
+100%{transform:translateY(0) scale(1)}
+
+}
+
+
+/* Rose pulse */
+
+.rose-beat{
+
+animation:roseBeat 1s infinite;
+
+}
+
+@keyframes roseBeat{
+
+30%{transform:scale(1.3);filter:drop-shadow(0 0 25px #ff4d6d)}
+
+}
+
+
+/* Petals */
+
+.rose-petal{
+
+position:fixed;
+
+top:-20px;
+
+font-size:22px;
+
+animation:fall 3s linear forwards;
+
+}
+
+@keyframes fall{
+
+to{transform:translateY(110vh) rotate(360deg);opacity:0}
+
+}
+
+
+/* Shooting star */
+
+.shooting-star{
+
+position:fixed;
+
+width:2px;
+
+height:80px;
+
+background:linear-gradient(white,transparent);
+
+animation:shoot 1.2s linear forwards;
+
+}
+
+@keyframes shoot{
+
+to{transform:translate(100vw,100vh);opacity:0}
+
+}
+
+
+/* Footer */
+
+footer{
+
+padding:40px;
+
+text-align:center;
+
+background:rgba(0,0,0,.3);
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<canvas id="stars"></canvas>
+
+
+<div class="lock" id="lock">
+
+<div>
+
+<h2>Only Dhvani can unlock this 💖</h2><br>
+
+<input placeholder="Type Dhvani" oninput="unlock(this.value)">
+
+<div id="hint" class="hint">Hint: Your name lives in Sumeet’s heart 💖</div>
+
+</div>
+
+</div>
+
+
+<header>
+
+<div id="moon"></div>
+
+<h1>Happy Rose Day Dhvani 🌹</h1>
+
+<div id="rose" class="silhouette">🌹</div>
+
+<div class="silhouette">🌙💑</div>
+
+<p id="typing"></p>
+
+</header>
+
+
+<section>
+
+<h2>Our Memories 📸</h2>
+
+<div class="love-card">
+
+<img src="https://iili.io/fmIgX6v.md.jpg" class="slide">
+
+<img src="https://iili.io/fmIg8tn.md.jpg" class="slide">
+
+<img src="https://iili.io/fmIgkut.md.jpg" class="slide">
+
+<img src="https://iili.io/fmIgvwX.md.jpg" class="slide">
+
+<img src="https://iili.io/fmIgUns.md.jpg" class="slide">
+
+<img src="https://iili.io/fmI4OhX.md.png" class="slide">
+
+<img src="https://iili.io/fmI69yB.md.png" class="slide">
+
+<img src="https://iili.io/fmIraiG.md.jpg" class="slide">
+
+<img src="https://iili.io/fmI6KGa.md.png" class="slide">
+
+<img src="https://iili.io/fmziQx1.md.png" class="slide">
+
+<img src="https://iili.io/fmzsoJ4.md.png" class="slide">
+
+<img src="https://iili.io/fmzs1eV.md.png" class="slide">
+
+<img src="https://iili.io/fmzsOdv.md.png" class="slide">
+
+<img src="https://iili.io/fmz6gLu.md.jpg" class="slide">
+
+</div>
+
+</section>
+
+
+<section>
+
+<h2>Will You Be Mine Forever? 💍</h2>
+
+<button class="button" onclick="accept()">YES ❤️</button>
+
+</section>
+
+
+<footer>
+
+Made with infinite love 💖 — Yours forever, Sumeet
+
+</footer>
+
+
+<audio autoplay loop>
+
+<source src="https://tart-beige-qizxagamx9.edgeone.app/Tum%20Ho%20Toh%20Ringtone%20%F0%9F%A5%B0%20__%20Saiyaara%20Movie%20Ringtone%20%E2%9D%A4%EF%B8%8F%20__%20Trending%20Song(MP3_160K).mp3">
+
+</audio>
+
+<audio id="heartbeat" loop>
+
+<source src="heartbeat.mp3">
